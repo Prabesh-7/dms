@@ -1,0 +1,53 @@
+/*
+  Entry stylesheet. globals.css stays the untouched source of truth for tokens;
+  this file only layers in what shadcn (base-nova) components need to animate,
+  enables class-based dark mode, and supplies dark values for the SAME tokens.
+*/
+@import './globals.css';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+html.dark {
+  color-scheme: dark;
+
+  --primary: #2A9D96;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #34B0A8;
+  --primary-light: #12302E;
+
+  --background: #0D171D;
+  --foreground: #E4ECF0;
+
+  --card: #121F27;
+  --card-foreground: #E4ECF0;
+
+  --popover: #142229;
+  --popover-foreground: #E4ECF0;
+
+  --secondary: #1A2A33;
+  --secondary-foreground: #CBD5DC;
+
+  --muted: #1A2A33;
+  --muted-foreground: #8EA2AF;
+
+  --accent: #133230;
+  --accent-foreground: #5FC9C0;
+
+  --border: #22333D;
+  --input: #2A3D48;
+  --ring: #2A9D96;
+
+  --success: #34C072;
+  --warning: #E9A23B;
+  --destructive: #F05252;
+  --info: #5B9BF5;
+}
+
+@media print {
+  html,
+  body {
+    background: var(--card) !important;
+  }
+}
